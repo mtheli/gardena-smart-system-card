@@ -1630,13 +1630,28 @@ export class GardenaSmartSystemCard extends LitElement {
     // For valve entities, always match by valve_id
     if (valveIdx !== null) {
       const match = candidates.find(st => st.attributes.valve_id === valveIdx);
-      return match ? match.attributes.scheduled_events : [];
+      if (match) return match.attributes.scheduled_events;
+      // Single-valve devices (Smart Water Control) get one schedule sensor
+      // for the whole device, and its valve_id may be missing or not line up
+      // with the valve entity. With only one valve there is nothing to mix up.
+      if (candidates.length === 1 && this._countDeviceValves(gardenaDeviceId) === 1) {
+        return candidates[0].attributes.scheduled_events;
+      }
+      return [];
     }
     // Non-valve entities (mower, socket): return first match
     if (candidates.length === 1) return candidates[0].attributes.scheduled_events;
     // Multiple candidates without valve context — return the one without valve_id
     const noValve = candidates.find(st => st.attributes.valve_id == null);
     return noValve ? noValve.attributes.scheduled_events : candidates[0].attributes.scheduled_events;
+  }
+
+  _countDeviceValves(gardenaDeviceId) {
+    let count = 0;
+    for (const eid of Object.keys(this._hass.entities || {})) {
+      if (eid.startsWith('valve.') && this._getGardenaDeviceId(eid) === gardenaDeviceId) count++;
+    }
+    return count;
   }
 
   _getScheduleEventsFromSchedulerComponent(entityId) {

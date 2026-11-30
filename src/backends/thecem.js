@@ -136,7 +136,9 @@ export class ThecemBackend {
   // authoritative mapping and is independent of entity_id sort order.
   getValveIndex(hass, entityId) {
     const serviceId = hass.states?.[entityId]?.attributes?.service_id;
-    if (typeof serviceId === 'string') {
+    // Single-valve Water Control uses the bare device UUID without ":N";
+    // parsing that would turn the UUID's leading digits into a valve number.
+    if (typeof serviceId === 'string' && serviceId.includes(':')) {
       const num = parseInt(serviceId.split(':').pop(), 10);
       if (!Number.isNaN(num)) return num;
     }
