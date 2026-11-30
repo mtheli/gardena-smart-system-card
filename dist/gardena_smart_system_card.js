@@ -1232,7 +1232,7 @@ class $e9db53adf75333c7$export$15679f44c07c43cc {
 const $de15c9db4b7b9358$export$17b81730949de002 = "2026-11-30T22:51Z";
 
 
-const $ce06635095588d37$export$d5e7ce6d07daf10f = "0.11.0";
+const $ce06635095588d37$export$d5e7ce6d07daf10f = "0.11.1";
 // ---------- Knob constants ----------
 const $ce06635095588d37$var$KNOB_MIN = 5;
 const $ce06635095588d37$var$KNOB_MAX = 120;
